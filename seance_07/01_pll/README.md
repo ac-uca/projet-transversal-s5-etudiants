@@ -34,8 +34,38 @@ Dans IP Catalog, rechercher ALTPLL, créer pll_clk en VHDL. Sous Ubuntu 20.04, r
 | Duty cycle | 50 % |
 | c1 à c4 | désactivées |
 
-Conserver les réglages par défaut de bande passante ; pas de commutation ni de reconfiguration. Vérifier le message Able to implement the requested PLL et la fréquence réelle proposée. La configuration a été acceptée. Ne pas confondre 115,2 kHz avec 115 200 kHz.
-Dans la page EDA, bibliothèque altera_mf ; laisser décochée la génération de netlist pour synthèse tierce. Dans Summary, générer les sources VHDL, le symbole .bsf et le fichier .cmp ; .ppf et .qip sont également produits. Terminer avec Finish.
+Conserver les réglages par défaut de bande passante ; pas de commutation ni de reconfiguration.
+
+![Figure 1 — Configuration générale de l'ALTPLL.](images/01-altpll-general.png)
+
+*Figure 1 — Configuration générale de l'ALTPLL.*
+
+ Vérifier le message Able to implement the requested PLL et la fréquence réelle proposée. La configuration a été acceptée. Ne pas confondre 115,2 kHz avec 115 200 kHz.
+
+![Figure 2 — Paramétrage de la sortie c0.](images/02-altpll-output.png)
+
+*Figure 2 — Paramétrage de la sortie c0.*
+
+
+
+![Figure 3 — Configuration acceptée par MegaWizard.](images/03-altpll-output-validated.png)
+
+*Figure 3 — Configuration acceptée par MegaWizard.*
+
+
+Dans la page EDA, bibliothèque altera_mf ; laisser décochée la génération de netlist pour synthèse tierce.
+
+![Figure 4 — Réglages EDA.](images/04-altpll-eda.png)
+
+*Figure 4 — Réglages EDA.*
+
+ Dans Summary, générer les sources VHDL, le symbole .bsf et le fichier .cmp ; .ppf et .qip sont également produits. Terminer avec Finish.
+
+![Figure 5 — Fichiers à générer.](images/05-altpll-summary.png)
+
+*Figure 5 — Fichiers à générer.*
+
+
 
 ## 3. Câbler et compiler
 Insérer le symbole pll_clk depuis les symboles du projet. Ajouter une entrée clk et deux sorties clock et locked. Relier clk à inclk0, c0 à clock et locked à locked. Aucun reset externe dans cette configuration.
@@ -49,11 +79,29 @@ clk -------->| inclk0 c0 |------> clock
                 pll_clk
 ```
 
+![Figure 6 — Schéma BDF corrigé.](images/06-bdf.png)
+
+*Figure 6 — Schéma BDF corrigé.*
+
+
+
 Processing → Start Compilation. Compilation complète confirmée sur le projet de référence ; une PLL et trois broches. Les fichiers .qpf, .qsf, .bdf, .qip et sources IP sont à conserver. Les affectations physiques des broches et les essais sur carte ne sont pas encore validés.
+
+![Figure 7 — Rapport de compilation.](images/07-compilation.png)
+
+*Figure 7 — Rapport de compilation.*
+
+
 
 ## 4. Préparer ModelSim
 Tools → Options → EDA Tool Options : chemin absolu vers modelsim_ase/bin.
 Assignments → Settings → EDA Tool Settings → Simulation : ModelSim-Altera, Verilog HDL, 1 ps, répertoire simulation/modelsim, NativeLink None. Les autres options de génération automatique sont laissées désactivées.
+
+![Figure 8 — Configuration ModelSim dans Quartus.](images/08-modelsim-settings.png)
+
+*Figure 8 — Configuration ModelSim dans Quartus.*
+
+
 Tools → Run Simulation Tool → RTL Simulation. En cas d'échec graphique, voir le guide Ubuntu. Le lancement de ModelSim ne signifie pas que le circuit est chargé.
 
 ## 5. Simuler l'IP seule
@@ -67,6 +115,12 @@ force -freeze sim:/pll_clk/inclk0 0 0ns, 1 10ns -repeat 20ns
 run 100 us
 ```
 Zoom Full, puis zoomer sur quelques périodes de c0. Prolonger si nécessaire avec run 1 ms. Vérifier locked = 1 et deux fronts montants successifs espacés d'environ 8,68 µs.
+
+![Figure 9 — Simulation fonctionnelle de l'IP.](images/09-ip-wave.png)
+
+*Figure 9 — Simulation fonctionnelle de l'IP.*
+
+
 
 ## 6. Simuler le schéma complet
 NativeLink n'a pas compilé le BDF principal lors de l'essai, même après génération de la netlist EDA. Solution validée : ouvrir pll_test.bdf dans Quartus, File → Create/Update → Create HDL Design File for Current File, choisir Verilog HDL. Le fichier pll_test.v obtenu est réservé à la simulation ; ne pas l'ajouter aux sources de synthèse en plus du BDF.
@@ -82,6 +136,12 @@ run 100 us
 Adapter le chemin au répertoire courant (commande pwd). Les bibliothèques Intel doivent être disponibles dans ModelSim. On peut aussi charger work.pll_test depuis Simulate → Start Simulation après compilation, avec les bibliothèques nécessaires.
 Dans Objects, vérifier clk, clock, locked. Pour repartir de zéro, utiliser Restart puis appliquer le stimulus avant Run. Dans Wave, ajouter un deuxième curseur et mesurer entre deux fronts montants consécutifs ; mesurer également la durée haute. La procédure console est regroupée dans [sim_pll.do](sim_pll.do), à exécuter après NativeLink ; ce script regroupé reste à tester.
 
+![Figure 10 — Simulation fonctionnelle du schéma complet.](images/10-bdf-wave.png)
+
+*Figure 10 — Simulation fonctionnelle du schéma complet.*
+
+
+
 ## 7. Résultats du 1 décembre 2026
 | Critère | Théorie | Observation |
 |---|---|---|
@@ -96,22 +156,6 @@ Les deux simulations (IP seule et schéma complet) ont été validées par obser
 
 ## 8. Gestion des fichiers
 Le BDF est la référence pédagogique. Régénérer pll_test.v après chaque modification du schéma. Ne pas versionner simulation/modelsim, db, incremental_db, output_files ou greybox_tmp. Conserver les scripts pédagogiques hors du répertoire généré.
-
-## Captures d'écran
-Les captures originales ci-dessous sont préparées pour intégration locale (les fichiers images doivent encore être ajoutés au dépôt).
-
-| Étape | Capture à intégrer |
-|---|---|
-| Référence et mode | images/01-altpll-general.png |
-| Configuration c0 | images/02-altpll-output.png |
-| Configuration c0 acceptée | images/03-altpll-output-validated.png |
-| Bibliothèques EDA | images/04-altpll-eda.png |
-| Fichiers générés | images/05-altpll-summary.png |
-| Schéma complet | images/06-bdf.png |
-| Compilation | images/07-compilation.png |
-| Réglages ModelSim | images/08-modelsim-settings.png |
-| Simulation IP | images/09-ip-wave.png |
-| Simulation BDF | images/10-bdf-wave.png |
 
 Le projet corrigé est fourni pour comparaison après réalisation personnelle. Les fichiers générés Intel restent soumis à leurs notices de licence ; vérifier les droits de redistribution avant publication publique.
 
