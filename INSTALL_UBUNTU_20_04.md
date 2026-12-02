@@ -28,7 +28,7 @@ cd freetype-2.4.12
 make -j$(nproc)
 file -L objs/.libs/libfreetype.so.6
 ```
-Le résultat doit être ELF 32-bit Intel 80386. Le miroir proposé n'a pas été confirmé expérimentalement. Ne pas utiliser sudo make install.
+Le résultat doit être ELF 32-bit Intel 80386. Si le lien est indisponible, utiliser un miroir de confiance. Ne pas utiliser sudo make install.
 ```bash
 MSIM="$HOME/intelFPGA_lite/18.1/modelsim_ase"
 mkdir -p "$MSIM/lib32"
