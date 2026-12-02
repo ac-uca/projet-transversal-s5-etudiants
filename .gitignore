@@ -1,0 +1,37 @@
+# Quartus : résultats régénérables
+db/
+incremental_db/
+output_files/
+*.qws
+*.bak
+*.tmp
+*.qdf
+*.qmsg
+*.rpt
+*.summary
+*.done
+
+# ModelSim : bibliothèques et traces régénérables
+work/
+*.wlf
+*.vstf
+transcript
+# Conserver modelsim.ini si configuration nécessaire au projet.
+
+# Système et éditeurs
+*~
+.DS_Store
+Thumbs.db
+
+# Quartus IP temporary files
+greybox_tmp/
+
+# Generated ModelSim netlists and metadata
+simulation/modelsim/*.sft
+simulation/modelsim/*.vo
+simulation/modelsim/*.vho
+simulation/modelsim/*.xrf
+
+
+# Automatically generated ModelSim simulation directory
+simulation/modelsim/
