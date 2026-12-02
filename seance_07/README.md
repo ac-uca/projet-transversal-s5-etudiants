@@ -1,7 +1,7 @@
 # Séance 7 — Logique synchrone
 
 - [S07-E01 — PLL](01_pll/README.md)
-- S07-E02 — Compteur
+- [S07-E02 — Compteur](02_compteur/README.md)
 - S07-E03 — Décodeur
 - S07-E04 — Séquenceur
 
