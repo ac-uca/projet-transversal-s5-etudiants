@@ -98,7 +98,22 @@ Les deux simulations (IP seule et schéma complet) ont été validées par obser
 Le BDF est la référence pédagogique. Régénérer pll_test.v après chaque modification du schéma. Ne pas versionner simulation/modelsim, db, incremental_db, output_files ou greybox_tmp. Conserver les scripts pédagogiques hors du répertoire généré.
 
 ## Captures d'écran
-Les captures originales seront ajoutées dans images/ ; elles illustreront les paramètres ALTPLL, le câblage, la compilation et les deux simulations.
+Les captures originales ci-dessous sont préparées pour intégration locale (les fichiers images doivent encore être ajoutés au dépôt).
+
+| Étape | Capture à intégrer |
+|---|---|
+| Référence et mode | images/01-altpll-general.png |
+| Configuration c0 | images/02-altpll-output.png |
+| Configuration c0 acceptée | images/03-altpll-output-validated.png |
+| Bibliothèques EDA | images/04-altpll-eda.png |
+| Fichiers générés | images/05-altpll-summary.png |
+| Schéma complet | images/06-bdf.png |
+| Compilation | images/07-compilation.png |
+| Réglages ModelSim | images/08-modelsim-settings.png |
+| Simulation IP | images/09-ip-wave.png |
+| Simulation BDF | images/10-bdf-wave.png |
+
+Le projet corrigé est fourni pour comparaison après réalisation personnelle. Les fichiers générés Intel restent soumis à leurs notices de licence ; vérifier les droits de redistribution avant publication publique.
 
 ## Suivi
 - [x] Projet et cible créés
