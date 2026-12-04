@@ -118,3 +118,7 @@ Choisir Simulation → Run Functional Simulation. Observer locked et mesurer la 
 | locked | 1 en régime établi |
 
 Les observations graphiques confirment ces valeurs approximatives. La simulation fonctionnelle ne valide pas les délais physiques ni le fonctionnement sur carte.
+
+![Figure 9 — Simulation fonctionnelle VWF](images/11-vwf-result.png)
+
+*Figure 9 — Chronogramme de la PLL obtenu avec le Waveform Editor.*
