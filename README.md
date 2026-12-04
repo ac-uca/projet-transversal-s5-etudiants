@@ -9,3 +9,7 @@ Conception logique d'un convertisseur analogique-numérique SAR sur DE10-Lite (M
 - [Préparation à l'examen](preparation_examen/README.md)
 
 Les exercices demandent de réaliser les schémas, de compiler et de justifier les résultats de simulation. Conserver ses propres sources et chronogrammes.
+
+## Simulation graphique
+
+[Guide de simulation fonctionnelle avec University Program VWF](SIMULATION_VWF.md).
