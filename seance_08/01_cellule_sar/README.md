@@ -22,15 +22,17 @@ Entrées : `clock`, `sar_sclr`, `state_2`, `vcomp`. Sorties : `sar_in`, `sar_out
 
 Fournir le BDF, le rapport de compilation et les chronogrammes annotés. Pour la prise en main des outils, consulter [le TP PLL](../../seance_07/01_pll/README.md).
 
-## Simulation fonctionnelle sous ModelSim
-Configurer Assignments → Settings → EDA Tool Settings → Simulation : ModelSim-Altera, Verilog HDL, 1 ps, dossier simulation/modelsim, NativeLink None. Dans More EDA Netlist Writer Settings, activer Generate functional simulation netlist et Generate third-party EDA tool command script for gate-level simulation.
+## Simulation graphique
 
-Compiler complètement puis lancer Tools → Run Simulation Tool → Gate Level Simulation. NativeLink compile le fichier sar_cell_test.vo. Dans Transcript, charger le circuit :
+Suivre le [guide VWF](../../SIMULATION_VWF.md). Télécharger le [fichier de stimuli sar_cell_test.vwf](sar_cell_test.vwf), le copier dans le dossier du projet compilé et l'ouvrir dans Quartus. Choisir Simulation → Run Functional Simulation.
 
-```tcl
-vsim -L fiftyfivenm_ver -L altera_ver -L altera_mf_ver -L lpm_ver work.sar_cell_test
-```
+Durée : 1500 ns ; grille : 25 ns ; horloge : période 100 ns, rapport cyclique 50 %, premier front montant à 50 ns.
 
-Dans Objects, sélectionner les sept ports utiles et les ajouter à Wave. Les avertissements concernant clk_dft des blocs ADC internes du MAX 10 ont été observés sans empêcher la simulation. Vérifier l'absence d'erreur bloquante. Cette méthode utilise la netlist fonctionnelle du circuit synthétisé, sans modification manuelle du HDL ; elle ne valide pas les délais physiques.
+| Entrée | Intervalles à 1 (ns) |
+|---|---|
+| sar_sclr | 0–200 ; 1025–1225 |
+| state_2 | 200–300 ; 500–600 ; 800–900 |
+| vcomp | 200–300 ; 600–1500 |
 
-Construire les stimuli correspondant aux tests de validation ci-dessus et justifier les transitions observées.
+Les autres intervalles valent 0. Les sorties sont initialement X. Prévoir les sorties avant de lancer la simulation, puis annoter les chronogrammes. Dans une copie du VWF, modifier vcomp sur l'intervalle 500–600 ns et expliquer l'effet sur la décision mémorisée.
+
