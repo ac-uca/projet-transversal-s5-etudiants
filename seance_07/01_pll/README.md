@@ -7,7 +7,7 @@ Produire clock à 115 200 Hz à partir de clk à 50 MHz pour le convertisseur SA
 Notions d'horloge, fréquence et période ; Quartus et ModelSim opérationnels.
 
 ## Énoncé et travail demandé
-Créer un projet de génération d'horloge, configurer une PLL, câbler ses ports, compiler puis simuler l'IP et le circuit complet. Observer le verrouillage.
+Créer un projet de génération d'horloge, configurer une PLL, câbler ses ports, compiler puis simuler le circuit complet. Observer le verrouillage.
 
 ## Critères de validation
 Configuration acceptée, compilation sans erreur, période proche de 8,68 µs, rapport cyclique proche de 50 % et locked à 1 en régime établi.
@@ -84,60 +84,37 @@ Processing → Start Compilation. Le rapport de compilation du projet de référ
 
 *Figure 7 — Rapport de compilation.*
 
-## 4. Préparer ModelSim
-Tools → Options → EDA Tool Options : chemin absolu vers modelsim_ase/bin.
-Assignments → Settings → EDA Tool Settings → Simulation : ModelSim-Altera, Verilog HDL, 1 ps, répertoire simulation/modelsim, NativeLink None. Les autres options de génération automatique sont laissées désactivées.
+## 4. Configurer la simulation fonctionnelle
 
-![Figure 8 — Configuration ModelSim dans Quartus.](images/08-modelsim-settings.png)
+Dans Tools → Options → EDA Tool Options, configurer le chemin local vers modelsim_ase/bin. Dans Assignments → Settings → EDA Tool Settings → Simulation, choisir ModelSim-Altera, Verilog HDL, 1 ps, simulation/modelsim et NativeLink None.
+
+![Figure 8 — Configuration ModelSim](images/08-modelsim-settings.png)
 
 *Figure 8 — Configuration ModelSim dans Quartus.*
 
-Tools → Run Simulation Tool → RTL Simulation. En cas d'échec graphique, voir le guide Ubuntu. Le lancement de ModelSim ne signifie pas que le circuit est chargé.
+Dans More EDA Netlist Writer Settings, activer Generate functional simulation netlist et Generate third-party EDA tool command script for gate-level simulation. Compiler complètement.
 
-## 5. Simuler l'IP seule
-Dans Transcript, `vdir -lib work` permet de vérifier les unités compilées. NativeLink a compilé ENTITY pll_clk et MODULE pll_clk_altpll.
-Simulate → Start Simulation → Design → work → sélectionner l'entité VHDL pll_clk, pas le module interne pll_clk_altpll. Le chargement direct de ce dernier sans bibliothèques appropriées a produit vsim-3033 (fiftyfivenm_pll introuvable).
-Sélectionner inclk0, c0 et locked dans Objects, clic droit Add to Wave. Clic droit sur inclk0 → Clock : période 20 ns, duty cycle 50 %, valeur initiale 0. Ne pas forcer les sorties.
-Équivalent console après chargement :
-```tcl
-add wave *
-force -freeze sim:/pll_clk/inclk0 0 0ns, 1 10ns -repeat 20ns
-run 100 us
-```
-Zoom Full, puis zoomer sur quelques périodes de c0. Prolonger si nécessaire avec run 1 ms. Vérifier locked = 1 et deux fronts montants successifs espacés d'environ 8,68 µs.
+## 5. Simuler avec VWF
 
-![Figure 9 — Simulation fonctionnelle de l'IP.](images/09-ip-wave.png)
+Suivre le [guide graphique](../../SIMULATION_VWF.md). Copier [pll_test.vwf](pll_test.vwf) dans le dossier du projet et l'ouvrir avec File → Open.
 
-*Figure 9 — Simulation fonctionnelle de l'IP.*
+| Paramètre | Valeur |
+|---|---|
+| Durée | 100 µs |
+| Grille | 10 ns |
+| clk | Période 20 ns, rapport cyclique 50 %, premier front montant 10 ns |
+| clock, locked | X avant simulation |
 
-## 6. Simuler le schéma complet
-Si le BDF principal n'apparaît pas dans les unités compilées par NativeLink, ouvrir pll_test.bdf dans Quartus, File → Create/Update → Create HDL Design File for Current File, choisir Verilog HDL. Le fichier pll_test.v obtenu est réservé à la simulation ; ne pas l'ajouter aux sources de synthèse en plus du BDF.
-Dans ModelSim, après compilation des IP par NativeLink, compiler ce fichier avec vlog -work work suivi de son chemin absolu. Exemple si le répertoire courant est simulation/modelsim :
-```tcl
-vlog -work work ../../pll_test.v
-vdir -lib work
-vsim -L altera_mf_ver -L fiftyfivenm_ver work.pll_test
-add wave *
-force -freeze sim:/pll_test/clk 0 0ns, 1 10ns -repeat 20ns
-run 100 us
-```
-Adapter le chemin au répertoire courant (commande pwd). Les bibliothèques Intel doivent être disponibles dans ModelSim. On peut aussi charger work.pll_test depuis Simulate → Start Simulation après compilation, avec les bibliothèques nécessaires.
-Dans Objects, vérifier clk, clock, locked. Pour repartir de zéro, utiliser Restart puis appliquer le stimulus avant Run. Dans Wave, ajouter un deuxième curseur et mesurer entre deux fronts montants consécutifs ; mesurer également la durée haute. Les commandes ci-dessus constituent la procédure de référence.
+Choisir Simulation → Run Functional Simulation. Observer locked et mesurer la période et la durée haute de clock après verrouillage. L'entrée clk paraît très dense à cette échelle : zoomer pour observer ses périodes.
 
-![Figure 10 — Simulation fonctionnelle du schéma complet.](images/10-bdf-wave.png)
+## 6. Résultats
 
-*Figure 10 — Simulation fonctionnelle du schéma complet.*
+| Grandeur | Valeur attendue |
+|---|---|
+| Fréquence de sortie | 115,2 kHz |
+| Période | 8,680556 µs |
+| Durée haute | 4,340278 µs |
+| Rapport cyclique | 50 % |
+| locked | 1 en régime établi |
 
-## 7. Résultats
-| Critère | Théorie | Observation |
-|---|---|---|
-| Fréquence d'entrée | 50 MHz | stimulus configuré à 20 ns |
-| Période de sortie | 8,680556 µs | environ 8,68 µs |
-| Fréquence de sortie | 115,2 kHz | environ 115,2 kHz |
-| Durée haute | 4,340278 µs | environ 4,34 µs |
-| Rapport cyclique | 50 % | environ 50 % |
-| locked | 1 en régime établi | 1 |
-
-Les chronogrammes de l'IP seule et du schéma complet permettent de vérifier le fonctionnement de la PLL. Les valeurs observées sont des estimations graphiques, pas des mesures précises aux curseurs. Sur la capture du schéma complet, le stimulus débute vers 100 µs et la simulation atteint 200 µs ; ce décalage n'affecte pas la période en régime établi. Le temps de verrouillage n'a pas été mesuré.
-
-Comparer le schéma et les chronogrammes obtenus avec le projet de référence fourni. Cet exercice porte sur la simulation fonctionnelle, et non sur la validation matérielle.
+Les observations graphiques confirment ces valeurs approximatives. La simulation fonctionnelle ne valide pas les délais physiques ni le fonctionnement sur carte.
