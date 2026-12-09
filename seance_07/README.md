@@ -1,4 +1,4 @@
-# Séance 7 — Logique synchrone
+# Séance 7 — Horloge et séquenceur
 
 - [S07-E01 — PLL](01_pll/README.md)
 - [S07-E02 — Compteur](02_compteur/README.md)
