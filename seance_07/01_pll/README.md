@@ -1,4 +1,4 @@
-# S07-E01 — Génération de l'horloge
+# S07-E01 — PLL
 
 ## Objectifs pédagogiques
 Produire clock à 115 200 Hz à partir de clk à 50 MHz pour le convertisseur SAR. La PLL multiplie la fréquence par 36/15625. La période de sortie vaut 8,680556 µs, avec un rapport cyclique de 50 %. L'horloge servira au séquenceur et à la transmission série.
