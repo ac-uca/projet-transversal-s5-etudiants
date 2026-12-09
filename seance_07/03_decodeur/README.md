@@ -1,4 +1,4 @@
-# S07-E03 — Décodeur 4 vers 16
+# S07-E03 — Décodeur
 
 ## Objectifs
 Comprendre le décodage one-hot et distinguer un circuit combinatoire d'un circuit séquentiel.
