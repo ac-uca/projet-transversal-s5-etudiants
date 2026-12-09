@@ -4,7 +4,7 @@ Conception logique d'un convertisseur analogique-numérique SAR sur DE10-Lite (M
 
 ## Ressources
 - [Configuration Ubuntu 20.04](INSTALL_UBUNTU_20_04.md)
-- [Séance 7 — Logique synchrone](seance_07/README.md)
+- [Séance 7 — Horloge et séquenceur](seance_07/README.md)
 - [Séance 8 — Cellule et registre SAR huit bits](seance_08/README.md)
 - Séance 9 — Registre ADC et UART
 - Séance 10 — Commande d'acquisition fournie, intégration et programmation FPGA
