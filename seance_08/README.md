@@ -5,7 +5,6 @@ Référence : chapitre 7 du polycopié, registre SAR.
 | Exercice | Objectif |
 |---|---|
 | [01 Cellule SAR](01_cellule_sar/README.md) | Essai, décision et mémorisation du bit de poids fort |
-
-| S08-E02 Registre SAR 8 bits | Généralisation de la cellule et validation d'une conversion complète |
+| [S08-E02 Registre SAR 8 bits](02_registre_sar/README.md) | Généralisation de la cellule et validation d'une conversion complète |
 
 Valider la cellule élémentaire avant de réaliser le registre huit bits au cours de la même séance.
