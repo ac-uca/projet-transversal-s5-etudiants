@@ -16,3 +16,17 @@ Appliquer successivement les seize valeurs d'entrée, chacune pendant 100 ns. V�
 - Comment utiliser l'état 9 pour limiter le compteur à dix états ?
 
 Fournir le schéma, le rapport de compilation et un chronogramme complet annoté. Pour la prise en main des outils, consulter [le TP PLL](../01_pll/README.md).
+
+## Simulation graphique VWF
+
+Configurer ModelSim-Altera et activer les deux options de génération de netlist fonctionnelle et de script gate-level comme dans le [TP PLL](../01_pll/README.md). Compiler le projet. Copier [decoder_test.vwf](decoder_test.vwf) dans le dossier du projet et suivre le [guide VWF](../../SIMULATION_VWF.md).
+
+| Paramètre | Valeur |
+|---|---|
+| Durée | 1600 ns |
+| Grille | 100 ns |
+| cnt | Valeurs successives de 0 à 15, chacune pendant 100 ns |
+| state_0 à state_15 | X avant simulation |
+
+Ouvrir le VWF, afficher cnt en décimal non signé (Radix → Unsigned), puis sélectionner Simulation → Run Functional Simulation. Observer les seize sorties et annoter le chronogramme, notamment autour de l'état 9. Dans une copie du VWF, modifier une valeur du bus et prévoir la sortie correspondante avant de relancer la simulation.
+
