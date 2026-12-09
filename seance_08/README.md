@@ -1,4 +1,4 @@
-# Séance 8 — Cellule SAR
+# Séance 8 — Registre SAR
 
 Référence : chapitre 7 du polycopié, registre SAR.
 
@@ -6,4 +6,6 @@ Référence : chapitre 7 du polycopié, registre SAR.
 |---|---|
 | [01 Cellule SAR](01_cellule_sar/README.md) | Essai, décision et mémorisation du bit de poids fort |
 
-Valider la cellule élémentaire avant de passer au registre huit bits de la séance 9.
+| S08-E02 Registre SAR 8 bits | Généralisation de la cellule et validation d'une conversion complète |
+
+Valider la cellule élémentaire avant de réaliser le registre huit bits au cours de la même séance.
