@@ -1,4 +1,4 @@
-# S07-E04 — Séquenceur modulo 10
+# S07-E04 — Séquenceur
 
 Réutiliser les IP du compteur et du décodeur dans un projet autonome sequencer_test, cible MAX 10 10M50DAF484C7G. Copier leurs fichiers VHDL, BSF, CMP et QIP et ajouter les QIP au projet.
 
