@@ -1,4 +1,4 @@
-# S07-E02 — Compteur synchrone 4 bits
+# S07-E02 — Compteur
 
 ## Objectifs
 Comprendre le comptage binaire, le débordement et la remise à zéro synchrone.
