@@ -2,6 +2,8 @@
 
 Référence : chapitre 7 du polycopié, registre SAR.
 
+**Support de présentation :** [Architecture du registre SAR (PDF)](projet_transversal_s5_S8.pdf)
+
 | Exercice | Objectif |
 |---|---|
 | [S08-E01 — Cellule SAR élémentaire](01_cellule_sar/README.md) | Essai, décision et mémorisation du bit de poids fort |
